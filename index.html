@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="style.css" />
+    <title>Hydrate — Water Tracker</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="app__header">
+        <p class="eyebrow">Daily intake</p>
+        <h1>Hydrate</h1>
+        <p class="subtitle">Track your water, on your own terms.</p>
+      </header>
+
+      <section class="goal-panel" aria-label="Set your goal">
+        <div class="goal-panel__row">
+          <label class="field">
+            <span>Goal</span>
+            <div class="field__input">
+              <input type="number" id="goalInput" min="0.25" max="10" step="0.25" value="2" />
+              <span class="unit">L</span>
+            </div>
+          </label>
+          <label class="field">
+            <span>Glass size</span>
+            <div class="field__input">
+              <input type="number" id="cupSizeInput" min="50" max="1000" step="10" value="250" />
+              <span class="unit">ml</span>
+            </div>
+          </label>
+          <button id="setGoalBtn" class="btn btn--primary">Set goal</button>
+        </div>
+      </section>
+
+      <section class="vessel-section" aria-label="Progress">
+        <div class="vessel" id="vessel">
+          <div class="vessel__fill" id="vesselFill">
+            <svg class="vessel__wave vessel__wave--back" id="wave2" viewBox="0 0 600 40" preserveAspectRatio="none">
+              <path d="M0 20 C 150 0, 150 40, 300 20 C 450 0, 450 40, 600 20 L600 40 L0 40 Z"></path>
+            </svg>
+            <svg class="vessel__wave" id="wave1" viewBox="0 0 600 40" preserveAspectRatio="none">
+              <path d="M0 20 C 150 40, 150 0, 300 20 C 450 40, 450 0, 600 20 L600 40 L0 40 Z"></path>
+            </svg>
+          </div>
+          <div class="vessel__readout">
+            <span class="vessel__percentage" id="percentage">0%</span>
+            <span class="vessel__remained" id="remained">2.00 L left</span>
+          </div>
+        </div>
+      </section>
+
+      <p class="text">Tap the glasses you've had today</p>
+      <div class="cups" id="cups"></div>
+
+      <button id="resetBtn" class="btn btn--ghost">Reset today</button>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
